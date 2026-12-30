@@ -39,8 +39,8 @@
   "url": "https://kamranmayo.github.io/ktechmart/",
   "logo": "https://kamranmayo.github.io/ktechmart/logo.png",
   "image": "https://kamranmayo.github.io/ktechmart/og-image.png",
-  "telephone": "+92-300-1234567",
-  "email": "info@ktechmart.pk",
+  "telephone": "+92-318-4828407",
+  "email": "kamrantechmart@gmail.com",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Shop #42, Hall Road",
@@ -63,7 +63,7 @@
     "name": "Pakistan"
   },
   "sameAs": [
-    "https://wa.me/923001234567"
+    "https://wa.me/923184828407"
   ]
 }
 </script>
@@ -403,7 +403,7 @@
     <div class="about-info">
       <div class="info-card"><div class="ico">📍</div><div><strong>Visit Store</strong><p>Shop #42, Hall Road, Lahore, Pakistan</p></div></div>
       <div class="info-card"><div class="ico">🕐</div><div><strong>Opening Hours</strong><p>Mon – Sat: 10:00 AM – 9:00 PM<br>Sunday: Closed</p></div></div>
-      <div class="info-card"><div class="ico">📞</div><div><strong>Call / WhatsApp</strong><p>+92 300 1234567<br>Reply within 2 minutes</p></div></div>
+      <div class="info-card"><div class="ico">📞</div><div><strong>Call / WhatsApp</strong><p>+92 318 4828407<br>Reply within 2 minutes</p></div></div>
     </div>
   </div>
 </div></section>
@@ -434,13 +434,13 @@
   <div class="contact-grid">
     <div>
       <div class="contact-channels">
-        <div class="channel wa" onclick="openWA('Hi KTECH Mart, I have a query.')"><div class="ico">💬</div><div><strong>WhatsApp Chat</strong><small>+92 300 1234567 · Fastest reply</small></div></div>
-        <a class="channel call" href="tel:+923001234567"><div class="ico">📞</div><div><strong>Call Us</strong><small>+92 300 1234567 · Mon-Sat 10AM-9PM</small></div></a>
-        <a class="channel email" href="mailto:info@ktechmart.pk"><div class="ico">✉</div><div><strong>Email Us</strong><small>info@ktechmart.pk · Reply in 2 hrs</small></div></a>
+        <div class="channel wa" onclick="openWA('Hi KTECH Mart, I have a query.')"><div class="ico">💬</div><div><strong>WhatsApp Chat</strong><small>+92 318 4828407 · Fastest reply</small></div></div>
+        <a class="channel call" href="tel:+923184828407"><div class="ico">📞</div><div><strong>Call Us</strong><small>+92 318 4828407 · Mon-Sat 10AM-9PM</small></div></a>
+        <a class="channel email" href="mailto:kamrantechmart@gmail.com"><div class="ico">✉</div><div><strong>Email Us</strong><small>kamrantechmart@gmail.com · Reply in 2 hrs</small></div></a>
       </div>
     </div>
     <form class="contact-form" onsubmit="submitContact(event)">
-      <div class="form-row"><div><label>Your Name</label><input required name="name" placeholder="Ali Khan"/></div><div><label>Phone</label><input required name="phone" placeholder="+92 300 1234567"/></div></div>
+      <div class="form-row"><div><label>Your Name</label><input required name="name" placeholder="Ali Khan"/></div><div><label>Phone</label><input required name="phone" placeholder="03XX XXXXXXX"/></div></div>
       <div><label>Email</label><input type="email" required name="email" placeholder="you@example.com"/></div>
       <div><label>Message</label><textarea required name="message" placeholder="Tell us what you're looking for…"></textarea></div>
       <button class="btn btn-primary" type="submit">Send Message</button>
@@ -494,7 +494,7 @@
     <p style="color:var(--muted);font-size:14px;margin:0 0 4px">Fill in your details — we'll call to confirm before dispatch.</p>
     <div class="order-summary" id="orderSummary"></div>
     <form class="co-form" onsubmit="placeOrder(event)">
-      <div class="form-row"><div><label>Full Name</label><input required name="name" placeholder="Ali Khan"/></div><div><label>Phone</label><input required name="phone" placeholder="+92 300 1234567"/></div></div>
+      <div class="form-row"><div><label>Full Name</label><input required name="name" placeholder="Ali Khan"/></div><div><label>Phone</label><input required name="phone" placeholder="03XX XXXXXXX"/></div></div>
       <div><label>Email (optional)</label><input type="email" name="email" placeholder="you@example.com"/></div>
       <div class="form-row"><div><label>City</label><input required name="city" placeholder="Lahore"/></div><div><label>Postal Code</label><input name="postal" placeholder="54000"/></div></div>
       <div><label>Delivery Address</label><textarea required name="address" placeholder="House #, street, area…"></textarea></div>
@@ -513,7 +513,7 @@
 </button>
 
 <script>
-const WA_NUMBER='923001234567';
+const WA_NUMBER='923184828407';
 const CATEGORIES=[
   {name:'Laptops',icon:'💻',count:94},{name:'Desktops',icon:'🖥',count:58},{name:'Networking',icon:'📡',count:72},
   {name:'Components',icon:'🔧',count:132},{name:'Accessories',icon:'🖱',count:186},{name:'Printers',icon:'🖨',count:41},
@@ -606,13 +606,15 @@ function openCheckout(){
 function closeCheckout(){document.getElementById('checkoutModal').classList.remove('open')}
 window.openCheckout=openCheckout;window.closeCheckout=closeCheckout;
 document.getElementById('payGroup').addEventListener('click',e=>{const opt=e.target.closest('.pay-option');if(!opt)return;document.querySelectorAll('.pay-option').forEach(o=>o.classList.remove('active'));opt.classList.add('active')});
-function placeOrder(e){e.preventDefault();const fd=new FormData(e.target);toast(`Thank you ${fd.get('name')}! Order placed — we'll call you to confirm shortly.`);cart.clear();renderCart();closeCheckout();e.target.reset()}
+// send the full order to the shop WhatsApp; cart is kept because the customer still has to press Send there
+function placeOrder(e){e.preventDefault();if(cart.size===0){toast('Your cart is empty.');return}const fd=new FormData(e.target),pay=document.querySelector('#payGroup .active').textContent;let total=0;const items=[...cart.values()].map(p=>{total+=p.price*p.qty;return `• ${p.name} × ${p.qty} = ${fmt(p.price*p.qty)}`}).join('\n');openWA(`Hi KTECH Mart, I want to order:\n\n${items}\n\n*Total: ${fmt(total)}*\n\nName: ${fd.get('name')}\nPhone: ${fd.get('phone')}\nEmail: ${fd.get('email')||'-'}\nCity: ${fd.get('city')} ${fd.get('postal')}\nAddress: ${fd.get('address')}\nPayment: ${pay}`);closeCheckout();toast('Press Send in WhatsApp to complete your order.')}
 window.placeOrder=placeOrder;
 function openWA(message){window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`,'_blank')}
 function orderViaWA(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;openWA(`Hi KTECH Mart, I want to order:\n\n*${p.name}*\nCategory: ${p.cat}\nPrice: ${fmt(p.price)}\n\nPlease confirm availability.`)}
 function orderCartViaWA(){if(cart.size===0){toast('Your cart is empty.');return}let total=0;const items=[...cart.values()].map(p=>{total+=p.price*p.qty;return `• ${p.name} × ${p.qty} = ${fmt(p.price*p.qty)}`}).join('\n');openWA(`Hi KTECH Mart, I want to order:\n\n${items}\n\n*Total: ${fmt(total)}*\n\nPlease confirm availability and delivery details.`)}
 window.openWA=openWA;window.orderViaWA=orderViaWA;window.orderCartViaWA=orderCartViaWA;
-function submitContact(e){e.preventDefault();const fd=new FormData(e.target);toast(`Thanks ${fd.get('name')}! We'll reply within 2 hours.`);e.target.reset()}
+// send the contact message to the shop WhatsApp
+function submitContact(e){e.preventDefault();const fd=new FormData(e.target);openWA(`Hi KTECH Mart,\n\n${fd.get('message')}\n\nName: ${fd.get('name')}\nPhone: ${fd.get('phone')}\nEmail: ${fd.get('email')}`);toast('Press Send in WhatsApp to send your message.')}
 window.submitContact=submitContact;
 const themeToggle=document.getElementById('themeToggle');
 function applyTheme(t){document.body.setAttribute('data-theme',t);localStorage.setItem('mth-theme',t)}
