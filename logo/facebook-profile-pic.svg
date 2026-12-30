@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#00D9A3"/>
+      <stop offset="1" stop-color="#0066CC"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="0.3" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="white" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Full gradient background -->
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+
+  <!-- Subtle shine effect -->
+  <rect width="1080" height="1080" fill="url(#shine)"/>
+
+  <!-- Corner connection dots (subtle brand hint) -->
+  <circle cx="200" cy="200" r="22" fill="white" opacity="0.25"/>
+  <circle cx="880" cy="200" r="22" fill="white" opacity="0.25"/>
+  <circle cx="200" cy="880" r="22" fill="white" opacity="0.25"/>
+  <circle cx="880" cy="880" r="22" fill="white" opacity="0.25"/>
+
+  <!-- Thin connecting lines -->
+  <line x1="540" y1="540" x2="200" y2="200" stroke="white" stroke-width="2" opacity="0.2"/>
+  <line x1="540" y1="540" x2="880" y2="200" stroke="white" stroke-width="2" opacity="0.2"/>
+  <line x1="540" y1="540" x2="200" y2="880" stroke="white" stroke-width="2" opacity="0.2"/>
+  <line x1="540" y1="540" x2="880" y2="880" stroke="white" stroke-width="2" opacity="0.2"/>
+
+  <!-- Central white circle (for K) -->
+  <circle cx="540" cy="540" r="290" fill="white"/>
+
+  <!-- Bold K letter -->
+  <path d="M 440 390 L 440 690 M 655 390 L 455 540 L 655 690"
+        fill="none" stroke="url(#bg)" stroke-width="55"
+        stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

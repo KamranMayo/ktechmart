@@ -1,8 +1,8 @@
-# robots.txt for Mayo Tech Hub
+# robots.txt for KTECH Mart
 # Allow all search engines to crawl everything
 
 User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://kamranmayo.github.io/mayo-tech-hub/sitemap.xml
+Sitemap: https://kamranmayo.github.io/ktechmart/sitemap.xml
