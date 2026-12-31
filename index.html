@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<!-- security: only this site's own files load, nothing can be sent elsewhere, no showing inside another site -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<script>if(top!==self){document.documentElement.style.display='none';try{top.location=self.location.href}catch(e){}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%2300D9A3'/><stop offset='1' stop-color='%230066CC'/></linearGradient></defs><circle cx='14' cy='14' r='7' fill='%230066CC'/><circle cx='66' cy='14' r='7' fill='%230066CC'/><circle cx='14' cy='66' r='7' fill='%230066CC'/><circle cx='66' cy='66' r='7' fill='%230066CC'/><circle cx='40' cy='40' r='26' fill='url(%23g)'/><path d='M31 27 L31 53 M50 27 L32 40 L50 53' fill='none' stroke='white' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'/></svg>" />
 <meta name="theme-color" content="#0066CC" />
@@ -535,11 +538,13 @@ function fmt(n){return 'Rs '+Math.round(n).toLocaleString('en-PK')}
 const cart=new Map();
 // flat delivery charge on every order
 const DELIVERY_FEE=250;
+// most pieces of one product in an order
+const MAX_QTY=99;
 function totals(){const sub=[...cart.values()].reduce((a,b)=>a+b.price*b.qty,0),delivery=DELIVERY_FEE;return {delivery,total:sub+delivery}}
 function cartText(){const t=totals();return [...cart.values()].map(p=>`• ${p.name} × ${p.qty} = ${fmt(p.price*p.qty)}`).join('\n')+`\n\nDelivery: ${fmt(t.delivery)}\n*Total: ${fmt(t.total)}*`}
 // keep the cart after a refresh; saved by name, so price changes in the list are used
 function saveCart(){try{localStorage.setItem('ktm-cart',JSON.stringify([...cart.values()].map(p=>[p.name,p.qty])))}catch(e){}}
-function loadCart(){try{for(const [n,q] of JSON.parse(localStorage.getItem('ktm-cart')||'[]')){const p=PRODUCTS.find(x=>x.name===n);if(p&&Number.isInteger(q)&&q>0)cart.set(p.id,{...p,qty:q})}}catch(e){}}
+function loadCart(){try{for(const [n,q] of JSON.parse(localStorage.getItem('ktm-cart')||'[]')){const p=PRODUCTS.find(x=>x.name===n);if(p&&Number.isInteger(q)&&q>0)cart.set(p.id,{...p,qty:Math.min(q,MAX_QTY)})}}catch(e){}}
 let activeFilter='All',search='';
 // search: every word must start a word of the product; name and category hits come before spec hits
 const CAT_WORDS={Laptops:'notebook',Desktops:'pc computer',Networking:'router wifi internet',Printers:'scanner photocopy','Storage & NAS':'hard disk external usb',Monitors:'lcd led screen display','UPS & Power':'ups backup','CCTV':'camera security',Projectors:'multimedia','Mobile Accessories':'phone'};
@@ -573,7 +578,7 @@ function render(){
 document.getElementById('productsGrid').addEventListener('click',e=>{const a=e.target.closest('a[data-open]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();openProductModal(+a.dataset.open)});
 // search looks in all categories
 document.getElementById('searchInput').addEventListener('input',e=>{search=e.target.value;if(activeFilter!=='All'){activeFilter='All';document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.filter==='All'))}render()});
-function addToCart(id,btn){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;if(cart.has(id))cart.get(id).qty++;else cart.set(id,{...p,qty:1});if(btn){btn.textContent='✓';btn.classList.add('added');setTimeout(()=>{btn.textContent='Add';btn.classList.remove('added')},1200)}toast(`${p.name.split('—')[0].trim()} added to cart`);renderCart()}
+function addToCart(id,btn){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;if(cart.has(id)){const it=cart.get(id);if(it.qty>=MAX_QTY){toast(`Maximum ${MAX_QTY} per order. Message us for more.`);return}it.qty++}else cart.set(id,{...p,qty:1});if(btn){btn.textContent='✓';btn.classList.add('added');setTimeout(()=>{btn.textContent='Add';btn.classList.remove('added')},1200)}toast(`${p.name.split('—')[0].trim()} added to cart`);renderCart()}
 function renderCart(){
   const items=document.getElementById('cartItems'),count=document.getElementById('cartCount'),totalEl=document.getElementById('cartTotal');
   const n=[...cart.values()].reduce((a,b)=>a+b.qty,0);count.textContent=n;
@@ -582,7 +587,7 @@ function renderCart(){
   items.innerHTML=[...cart.values()].map(p=>`<div class="cart-item"><div class="mini" style="font-size:30px">${pic(p)}</div><div class="meta"><strong>${p.name}</strong><small>${p.cat}</small><div class="qty"><button aria-label="Less" onclick="changeQty(${p.id},-1)">−</button><span>${p.qty}</span><button aria-label="More" onclick="changeQty(${p.id},1)">+</button><button class="remove" onclick="removeItem(${p.id})" style="margin-left:auto">Remove</button></div></div><div class="price">${fmt(p.price*p.qty)}</div></div>`).join('');
   const t=totals();totalEl.textContent=fmt(t.total);document.getElementById('cartDelivery').textContent=fmt(t.delivery);
 }
-window.changeQty=(id,d)=>{const it=cart.get(id);if(!it)return;it.qty+=d;if(it.qty<=0)cart.delete(id);renderCart()};
+window.changeQty=(id,d)=>{const it=cart.get(id);if(!it)return;if(it.qty+d>MAX_QTY){toast(`Maximum ${MAX_QTY} per order. Message us for more.`);return}it.qty+=d;if(it.qty<=0)cart.delete(id);renderCart()};
 window.removeItem=(id)=>{cart.delete(id);renderCart()};
 // windows (product, checkout, cart): one at a time; Back button and Esc close it, the page behind stays still
 const LAYERS=['productModal','checkoutModal','cartDrawer'].map(id=>document.getElementById(id));let lastFocus=null;
@@ -636,7 +641,7 @@ document.querySelectorAll('input[name=phone]').forEach(i=>i.addEventListener('in
 // send the full order to the shop WhatsApp; cart is kept because the customer still has to press Send there
 function placeOrder(e){e.preventDefault();if(cart.size===0){toast('Your cart is empty.');return}const fd=new FormData(e.target),pay=document.querySelector('#payGroup .active').textContent;openWA(`Hi KTECH Mart, I want to order:\n\n${cartText()}\n\nName: ${fd.get('name')}\nPhone: ${fd.get('phone')}\nEmail: ${fd.get('email')||'-'}\nCity: ${fd.get('city')} ${fd.get('postal')}\nAddress: ${fd.get('address')}\nPayment: ${pay}`);closeCheckout();toast('Press Send in WhatsApp to complete your order.')}
 window.placeOrder=placeOrder;
-function openWA(message){window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`,'_blank')}
+function openWA(message){window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`,'_blank','noopener')}
 function orderViaWA(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;openWA(`Hi KTECH Mart, I want to order:\n\n*${p.name}*\nCategory: ${p.cat}\nPrice: ${fmt(p.price)}\nDelivery: ${fmt(DELIVERY_FEE)}\n\nPlease confirm price and availability.`)}
 function orderCartViaWA(){if(cart.size===0){toast('Your cart is empty.');return}openWA(`Hi KTECH Mart, I want to order:\n\n${cartText()}\n\nPlease confirm price, availability and delivery details.`)}
 window.openWA=openWA;window.orderViaWA=orderViaWA;window.orderCartViaWA=orderCartViaWA;
