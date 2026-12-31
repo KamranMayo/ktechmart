@@ -44,3 +44,9 @@ ice-gigabyte-gs27qa.webp | https://icecat.biz/en/p/x/x/x-121364344.html
 ice-tapo-c200.webp | https://icecat.biz/en/p/x/x/x-114877629.html
 ice-tapo-c320ws.webp | https://icecat.biz/en/p/x/x/x-93002335.html
 ice-acer-x1123hp.webp | https://icecat.biz/en/p/x/x/x-77334785.html
+ice-dell-dc16251.webp | https://icecat.biz/en/p/x/x/x-135312453.html
+ice-hp-m141w.webp | https://icecat.biz/en/p/x/x/x-91262493.html
+ice-apc-bx650li.webp | https://icecat.biz/en/p/x/x/x-30271734.html
+ice-apc-bx1100li.webp | https://icecat.biz/en/p/x/x/x-77680476.html
+
+cc-macbook-air-m5.webp | "M5 Macbook Air 13 Sky Blue model" by Kyu3a, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), cropped and resized | https://commons.wikimedia.org/wiki/File:M5_Macbook_Air_13_Sky_Blue_model.jpg
