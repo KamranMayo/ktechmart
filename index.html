@@ -159,6 +159,9 @@
   .product{background:var(--bg-2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:all .3s ease;position:relative}
   .product:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.08)}
   .product .thumb{aspect-ratio:1;background:var(--tile);display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer;padding:30px}
+  .product .thumb,.modal-thumb,.cart-item .mini{overflow:hidden;position:relative}
+  .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .product .tag{z-index:1}
   .product .thumb svg{width:70%;height:70%}
   .product .tag{position:absolute;top:10px;left:10px;border-radius:980px;padding:5px 12px;font-size:11px;font-weight:600;color:white}
   .tag.new{background:#00843D}
@@ -352,7 +355,7 @@
 </div></section>
 
 <section id="products" style="padding-top:20px"><div class="container">
-  <div class="section-head"><div><h2>Featured Products from KTECH Mart</h2><p>Handpicked bestsellers from KTECH Mart — in stock and ready to ship across Pakistan.</p></div></div>
+  <div class="section-head"><div><h2>Featured Products from KTECH Mart</h2><p>Prices are approximate and pictures are for illustration. We confirm the final price and stock with you before dispatch.</p></div></div>
   <div class="filter-bar" id="filterBar"></div>
   <div class="products" id="productsGrid"></div>
 </div></section>
@@ -443,7 +446,7 @@
   <div class="modal-content checkout-modal">
     <button class="close-modal" onclick="closeCheckout()">×</button>
     <h2>Complete your order</h2>
-    <p style="color:var(--muted);font-size:14px;margin:0 0 4px">Fill in your details — we'll call to confirm before dispatch.</p>
+    <p style="color:var(--muted);font-size:14px;margin:0 0 4px">Fill in your details — we'll confirm the final price and stock with you before dispatch.</p>
     <div class="order-summary" id="orderSummary"></div>
     <form class="co-form" onsubmit="placeOrder(event)">
       <div class="form-row"><div><label>Full Name</label><input required name="name" placeholder="Ali Khan"/></div><div><label>Phone</label><input required name="phone" placeholder="03XX XXXXXXX"/></div></div>
@@ -474,37 +477,42 @@ const CATEGORIES=[
   {name:'Gaming Gear',icon:'🎮'},{name:'Mobile Accessories',icon:'📱'}
 ];
 const PRODUCTS=[
-  {id:1,cat:'Laptops',name:'ProBook X15 — 16" i7 / 32GB / 1TB SSD',price:519000,was:589000,tag:'hot',icon:'💻'},
-  {id:2,cat:'Laptops',name:'UltraSlim 14 — Ryzen 7 / 16GB / 512GB',price:279000,was:335000,tag:'sale',icon:'💻'},
-  {id:3,cat:'Laptops',name:'GameForce RTX 4070 Gaming Laptop',price:645000,was:null,tag:'new',icon:'💻'},
-  {id:4,cat:'Desktops',name:'PowerTower Pro — i9 / 64GB / RTX 4080',price:779000,was:889000,tag:'hot',icon:'🖥'},
-  {id:5,cat:'Desktops',name:'Compact Business Mini PC',price:185000,was:null,tag:null,icon:'🖥'},
-  {id:6,cat:'Networking',name:'MeshPro Wi-Fi 6E Router (3-pack)',price:125000,was:154000,tag:'sale',icon:'📡'},
-  {id:7,cat:'Networking',name:'24-Port Gigabit Managed Switch',price:92000,was:null,tag:null,icon:'📡'},
-  {id:8,cat:'Networking',name:'Rackmount Firewall Appliance',price:249000,was:null,tag:'new',icon:'📡'},
-  {id:9,cat:'Components',name:'RTX 4070 Super 12GB Graphics Card',price:174000,was:195000,tag:'sale',icon:'🔧'},
-  {id:10,cat:'Components',name:'NVMe Gen4 SSD — 2TB',price:49500,was:62500,tag:'sale',icon:'🔧'},
-  {id:11,cat:'Components',name:'DDR5 32GB (2x16) 6000MHz RAM Kit',price:38500,was:null,tag:null,icon:'🔧'},
-  {id:12,cat:'Accessories',name:'Ergo Mechanical Keyboard — RGB',price:42500,was:49900,tag:'sale',icon:'⌨'},
-  {id:13,cat:'Accessories',name:'Studio Noise-Cancelling Headphones',price:69900,was:null,tag:'new',icon:'🎧'},
-  {id:14,cat:'Accessories',name:'Pro Wireless Mouse — 8K DPI',price:24900,was:null,tag:null,icon:'🖱'},
-  {id:15,cat:'Printers',name:'ColorJet Pro All-in-One Laser Printer',price:139500,was:179000,tag:'hot',icon:'🖨'},
-  {id:16,cat:'Printers',name:'Compact Mono Laser Printer',price:52500,was:null,tag:null,icon:'🖨'},
-  {id:17,cat:'Spare Parts',name:'Laptop Battery — OEM Replacement',price:8500,was:null,tag:null,icon:'🔋'},
-  {id:18,cat:'Spare Parts',name:'Laptop AC Adapter / Charger 65W',price:4500,was:5800,tag:'sale',icon:'🔌'},
-  {id:19,cat:'Storage & NAS',name:'Seagate IronWolf 4TB NAS HDD',price:38500,was:null,tag:null,icon:'💾'},
-  {id:20,cat:'Storage & NAS',name:'Samsung 870 EVO 1TB SATA SSD',price:24500,was:28000,tag:'sale',icon:'💾'},
-  {id:21,cat:'Monitors',name:'Dell 24" FHD IPS Monitor',price:42000,was:null,tag:null,icon:'🖥'},
-  {id:22,cat:'Monitors',name:'LG 27" 4K UltraFine Monitor',price:128000,was:null,tag:'new',icon:'🖥'},
-  {id:23,cat:'UPS & Power',name:'APC Back-UPS 1500VA',price:32500,was:null,tag:null,icon:'🔋'},
-  {id:24,cat:'CCTV',name:'Hikvision 2MP Dome IP Camera',price:7500,was:null,tag:null,icon:'📹'},
-  {id:25,cat:'CCTV',name:'CP Plus 8-Camera CCTV Kit',price:89000,was:105000,tag:'hot',icon:'📹'},
-  {id:26,cat:'Projectors',name:'Epson EB-X49 XGA Projector',price:125000,was:null,tag:null,icon:'📽'},
-  {id:27,cat:'Gaming Gear',name:'Razer BlackWidow V4 Mech Keyboard',price:52000,was:null,tag:'new',icon:'🎮'},
-  {id:28,cat:'Gaming Gear',name:'Logitech G Pro X Wireless Headset',price:45000,was:null,tag:null,icon:'🎧'},
-  {id:29,cat:'Mobile Accessories',name:'20W USB-C Fast Charger',price:2800,was:null,tag:null,icon:'🔌'},
-  {id:30,cat:'Mobile Accessories',name:'Anker PowerCore 20K Power Bank',price:12500,was:15000,tag:'sale',icon:'🔋'},
+  {"id": 1, "cat": "Laptops", "name": "Lenovo IdeaPad Slim 3 Gen 10 — Ryzen 5 / 8GB / 256GB", "price": 219999, "was": null, "tag": null, "details": null, "icon": "💻", "img": "products/laptop.webp"},
+  {"id": 2, "cat": "Laptops", "name": "Dell 16 DC16251 — Core 5 120U / 8GB / 512GB", "price": 179990, "was": null, "tag": null, "details": null, "icon": "💻", "img": "products/laptop-desk.webp"},
+  {"id": 3, "cat": "Laptops", "name": "HP ProBook 460 G11 — Core Ultra 5 / 8GB / 512GB", "price": 234990, "was": null, "tag": null, "details": null, "icon": "💻", "img": "products/laptop.webp"},
+  {"id": 4, "cat": "Laptops", "name": "Apple MacBook Air — M5", "price": 354990, "was": null, "tag": null, "details": null, "icon": "💻", "img": "products/macbook.webp"},
+  {"id": 5, "cat": "Desktops", "name": "Gaming PC — Ryzen 5 5600 / GTX 1650 Super", "price": 155500, "was": null, "tag": null, "details": null, "icon": "🖥", "img": "products/gaming-pc.webp"},
+  {"id": 6, "cat": "Desktops", "name": "Gaming PC — Ryzen 5 7500F / RTX 4060", "price": 288000, "was": null, "tag": null, "details": null, "icon": "🖥", "img": "products/gaming-pc-2.webp"},
+  {"id": 7, "cat": "Networking", "name": "TP-Link Archer C6 AC1200 Gigabit Router", "price": 9990, "was": null, "tag": null, "details": null, "icon": "📡", "img": "products/router.webp"},
+  {"id": 8, "cat": "Networking", "name": "TP-Link Archer AX23 AX1800 Wi-Fi 6 Router", "price": 22790, "was": null, "tag": null, "details": null, "icon": "📡", "img": "products/router-2.webp"},
+  {"id": 9, "cat": "Components", "name": "AMD Ryzen 5 5600 Processor (Tray)", "price": 33000, "was": null, "tag": null, "details": null, "icon": "🔧", "img": "products/cpu.webp"},
+  {"id": 10, "cat": "Components", "name": "WD Blue SN5100 1TB NVMe SSD", "price": 39990, "was": null, "tag": null, "details": null, "icon": "🔧", "img": "products/ssd.webp"},
+  {"id": 11, "cat": "Components", "name": "Tracer 16GB DDR4 3200MHz RAM", "price": 30000, "was": null, "tag": null, "details": null, "icon": "🔧", "img": "products/ram.webp"},
+  {"id": 12, "cat": "Components", "name": "ID-Cooling SE-214-XT V2 ARGB CPU Cooler", "price": 5490, "was": null, "tag": null, "details": null, "icon": "🔧", "img": "products/cpu-cooler.webp"},
+  {"id": 13, "cat": "Accessories", "name": "Logitech Pebble Mouse 2 M350s Wireless", "price": 6500, "was": null, "tag": null, "details": null, "icon": "🖱", "img": "products/mouse.webp"},
+  {"id": 14, "cat": "Accessories", "name": "Sony WH-CH530 Wireless Headphones", "price": 16490, "was": null, "tag": null, "details": null, "icon": "🖱", "img": "products/headphones.webp"},
+  {"id": 15, "cat": "Printers", "name": "Epson EcoTank L3250 Wi-Fi All-in-One Printer", "price": 51999, "was": null, "tag": null, "details": null, "icon": "🖨", "img": "products/printer-epson.webp"},
+  {"id": 16, "cat": "Printers", "name": "HP LaserJet MFP M141w Wi-Fi Printer", "price": 55000, "was": null, "tag": null, "details": null, "icon": "🖨", "img": "products/printer-hp.webp"},
+  {"id": 17, "cat": "Spare Parts", "name": "Laptop Battery Replacement (HP / Dell)", "price": 4500, "was": null, "tag": null, "details": "Starting price. Final price depends on the laptop model.", "icon": "⚙", "img": "products/laptop-battery.webp"},
+  {"id": 18, "cat": "Spare Parts", "name": "HP 65W USB-C Laptop Charger", "price": 5299, "was": null, "tag": null, "details": null, "icon": "⚙", "img": "products/power-adapter.webp"},
+  {"id": 19, "cat": "Storage & NAS", "name": "Adata HD680 1TB External Hard Drive", "price": 26990, "was": null, "tag": null, "details": null, "icon": "💾", "img": "products/portable-drive-2.webp"},
+  {"id": 20, "cat": "Storage & NAS", "name": "Seagate Expansion Portable 4TB", "price": 45990, "was": null, "tag": null, "details": null, "icon": "💾", "img": "products/portable-drive-2.webp"},
+  {"id": 21, "cat": "Monitors", "name": "GIGABYTE GS25F14 24.5\" FHD 144Hz Monitor", "price": 31990, "was": null, "tag": null, "details": null, "icon": "🖥", "img": "products/monitor-desk.webp"},
+  {"id": 22, "cat": "Monitors", "name": "GIGABYTE GS27QA 27\" QHD 180Hz Monitor", "price": 52990, "was": null, "tag": null, "details": null, "icon": "🖥", "img": "products/monitor-gaming.webp"},
+  {"id": 23, "cat": "UPS & Power", "name": "APC Back-UPS 650VA", "price": 27500, "was": null, "tag": null, "details": null, "icon": "🔋", "img": null},
+  {"id": 24, "cat": "UPS & Power", "name": "APC Back-UPS 1100VA BX1100LI", "price": 40000, "was": null, "tag": null, "details": null, "icon": "🔋", "img": null},
+  {"id": 25, "cat": "CCTV", "name": "TP-Link Tapo C200 Pan/Tilt Wi-Fi Camera", "price": 6990, "was": null, "tag": null, "details": null, "icon": "📹", "img": "products/camera-indoor.webp"},
+  {"id": 26, "cat": "CCTV", "name": "TP-Link Tapo C320WS Outdoor Wi-Fi Camera", "price": 13190, "was": null, "tag": null, "details": null, "icon": "📹", "img": "products/camera-outdoor.webp"},
+  {"id": 27, "cat": "CCTV", "name": "Hikvision 2MP IP Dome Camera", "price": 7900, "was": null, "tag": null, "details": null, "icon": "📹", "img": "products/camera-dome.webp"},
+  {"id": 28, "cat": "Projectors", "name": "ViewSonic SP6 XGA Projector — 4,800 Lumens", "price": 117990, "was": null, "tag": null, "details": null, "icon": "📽", "img": "products/projector.webp"},
+  {"id": 29, "cat": "Projectors", "name": "Acer X1123HP SVGA Projector — 4,000 Lumens", "price": 100990, "was": null, "tag": null, "details": null, "icon": "📽", "img": "products/projector-black.webp"},
+  {"id": 30, "cat": "Gaming Gear", "name": "EWEADN DK63 Wired Mechanical Keyboard", "price": 6790, "was": null, "tag": null, "details": null, "icon": "🎮", "img": "products/gaming-keyboard.webp"},
+  {"id": 31, "cat": "Gaming Gear", "name": "Razer DeathAdder Essential Gaming Mouse", "price": 5999, "was": null, "tag": null, "details": null, "icon": "🎮", "img": "products/gaming-mouse.webp"},
+  {"id": 32, "cat": "Mobile Accessories", "name": "Anker Zolo Power Bank 10,000mAh 30W", "price": 10990, "was": null, "tag": null, "details": null, "icon": "📱", "img": "products/power-bank.webp"},
+  {"id": 33, "cat": "Mobile Accessories", "name": "UGREEN Nexode 65W GaN Charger", "price": 6990, "was": null, "tag": null, "details": null, "icon": "📱", "img": "products/charger.webp"},
 ];
+// product photo, or the category icon when there is no photo
+function pic(p){return p.img?`<img class="pic" src="${p.img}" alt="${p.cat}" loading="lazy">`:p.icon}
 function fmt(n){return 'Rs '+Math.round(n).toLocaleString('en-PK')}
 const cart=new Map();
 let activeFilter='All',search='';
@@ -522,7 +530,7 @@ function render(){
   const list=PRODUCTS.filter(p=>(activeFilter==='All'||p.cat===activeFilter)&&(q===''||p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
   const grid=document.getElementById('productsGrid');
   if(list.length===0){grid.innerHTML=`<div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--muted)">No products match your search.</div>`;return}
-  grid.innerHTML=list.map(p=>`<article class="product"><div class="thumb" onclick="openProductModal(${p.id})">${p.tag?`<span class="tag ${p.tag}">${p.tag.toUpperCase()}</span>`:''}<div style="font-size:72px">${p.icon}</div></div><div class="info"><span class="cat-name">${p.cat}</span><h3 onclick="openProductModal(${p.id})">${p.name}</h3><div class="foot"><div class="price">${p.was?`<span class="was">${fmt(p.was)}</span>`:''}${fmt(p.price)}</div><div class="btns"><button class="wa" onclick="orderViaWA(${p.id})" title="Order on WhatsApp">💬</button><button class="add" data-id="${p.id}">Add</button></div></div></div></article>`).join('');
+  grid.innerHTML=list.map(p=>`<article class="product"><div class="thumb" onclick="openProductModal(${p.id})">${p.tag?`<span class="tag ${p.tag}">${p.tag.toUpperCase()}</span>`:''}<div style="font-size:72px">${pic(p)}</div></div><div class="info"><span class="cat-name">${p.cat}</span><h3 onclick="openProductModal(${p.id})">${p.name}</h3><div class="foot"><div class="price">${p.was?`<span class="was">${fmt(p.was)}</span>`:''}${fmt(p.price)}</div><div class="btns"><button class="wa" onclick="orderViaWA(${p.id})" title="Order on WhatsApp">💬</button><button class="add" data-id="${p.id}">Add</button></div></div></div></article>`).join('');
   grid.querySelectorAll('.add').forEach(btn=>btn.addEventListener('click',()=>addToCart(+btn.dataset.id,btn)));
 }
 document.getElementById('searchInput').addEventListener('input',e=>{search=e.target.value;render()});
@@ -531,7 +539,7 @@ function renderCart(){
   const items=document.getElementById('cartItems'),count=document.getElementById('cartCount'),totalEl=document.getElementById('cartTotal');
   const n=[...cart.values()].reduce((a,b)=>a+b.qty,0);count.textContent=n;
   if(cart.size===0){items.innerHTML=`<div class="cart-empty">Your cart is empty — add something to get started.</div>`;totalEl.textContent='Rs 0';return}
-  items.innerHTML=[...cart.values()].map(p=>`<div class="cart-item"><div class="mini" style="font-size:30px">${p.icon}</div><div class="meta"><strong>${p.name}</strong><small>${p.cat}</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${p.qty}</span><button onclick="changeQty(${p.id},1)">+</button><button class="remove" onclick="removeItem(${p.id})" style="margin-left:auto">Remove</button></div></div><div class="price">${fmt(p.price*p.qty)}</div></div>`).join('');
+  items.innerHTML=[...cart.values()].map(p=>`<div class="cart-item"><div class="mini" style="font-size:30px">${pic(p)}</div><div class="meta"><strong>${p.name}</strong><small>${p.cat}</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${p.qty}</span><button onclick="changeQty(${p.id},1)">+</button><button class="remove" onclick="removeItem(${p.id})" style="margin-left:auto">Remove</button></div></div><div class="price">${fmt(p.price*p.qty)}</div></div>`).join('');
   const total=[...cart.values()].reduce((a,b)=>a+b.price*b.qty,0);totalEl.textContent=fmt(total);
 }
 window.changeQty=(id,d)=>{const it=cart.get(id);if(!it)return;it.qty+=d;if(it.qty<=0)cart.delete(id);renderCart()};
@@ -543,7 +551,7 @@ document.getElementById('closeCart').addEventListener('click',closeCart);
 document.getElementById('overlay').addEventListener('click',closeCart);
 function openProductModal(id){
   const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
-  document.getElementById('productModalContent').innerHTML=`<button class="close-modal" onclick="closeProductModal()">×</button><div class="modal-grid"><div class="modal-thumb" style="font-size:120px">${p.icon}</div><div class="modal-info"><span class="cat-name" style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:600">${p.cat}</span><h2>${p.name}</h2><div class="price">${p.was?`<span class="was">${fmt(p.was)}</span>`:''}${fmt(p.price)}</div><p style="color:var(--muted);font-size:14.5px;line-height:1.6">Original product with manufacturer warranty where applicable. In stock, ships within 24 hours across Pakistan.</p><div class="modal-actions"><button class="btn btn-primary" onclick="addToCart(${p.id});closeProductModal()">Add to Cart</button><button class="btn btn-wa" onclick="orderViaWA(${p.id})">Order on WhatsApp</button></div></div></div>`;
+  document.getElementById('productModalContent').innerHTML=`<button class="close-modal" onclick="closeProductModal()">×</button><div class="modal-grid"><div class="modal-thumb" style="font-size:120px">${pic(p)}</div><div class="modal-info"><span class="cat-name" style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:600">${p.cat}</span><h2>${p.name}</h2><div class="price">${p.was?`<span class="was">${fmt(p.was)}</span>`:''}${fmt(p.price)}</div><p style="color:var(--muted);font-size:14.5px;line-height:1.6">${p.details?p.details+' ':''}Original product with manufacturer warranty where applicable. Price is approximate and the picture is for illustration. We confirm the final price and stock before dispatch.</p><div class="modal-actions"><button class="btn btn-primary" onclick="addToCart(${p.id});closeProductModal()">Add to Cart</button><button class="btn btn-wa" onclick="orderViaWA(${p.id})">Order on WhatsApp</button></div></div></div>`;
   document.getElementById('productModal').classList.add('open');
 }
 function closeProductModal(){document.getElementById('productModal').classList.remove('open')}
@@ -561,8 +569,8 @@ document.getElementById('payGroup').addEventListener('click',e=>{const opt=e.tar
 function placeOrder(e){e.preventDefault();if(cart.size===0){toast('Your cart is empty.');return}const fd=new FormData(e.target),pay=document.querySelector('#payGroup .active').textContent;let total=0;const items=[...cart.values()].map(p=>{total+=p.price*p.qty;return `• ${p.name} × ${p.qty} = ${fmt(p.price*p.qty)}`}).join('\n');openWA(`Hi KTECH Mart, I want to order:\n\n${items}\n\n*Total: ${fmt(total)}*\n\nName: ${fd.get('name')}\nPhone: ${fd.get('phone')}\nEmail: ${fd.get('email')||'-'}\nCity: ${fd.get('city')} ${fd.get('postal')}\nAddress: ${fd.get('address')}\nPayment: ${pay}`);closeCheckout();toast('Press Send in WhatsApp to complete your order.')}
 window.placeOrder=placeOrder;
 function openWA(message){window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`,'_blank')}
-function orderViaWA(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;openWA(`Hi KTECH Mart, I want to order:\n\n*${p.name}*\nCategory: ${p.cat}\nPrice: ${fmt(p.price)}\n\nPlease confirm availability.`)}
-function orderCartViaWA(){if(cart.size===0){toast('Your cart is empty.');return}let total=0;const items=[...cart.values()].map(p=>{total+=p.price*p.qty;return `• ${p.name} × ${p.qty} = ${fmt(p.price*p.qty)}`}).join('\n');openWA(`Hi KTECH Mart, I want to order:\n\n${items}\n\n*Total: ${fmt(total)}*\n\nPlease confirm availability and delivery details.`)}
+function orderViaWA(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;openWA(`Hi KTECH Mart, I want to order:\n\n*${p.name}*\nCategory: ${p.cat}\nPrice: ${fmt(p.price)}\n\nPlease confirm price and availability.`)}
+function orderCartViaWA(){if(cart.size===0){toast('Your cart is empty.');return}let total=0;const items=[...cart.values()].map(p=>{total+=p.price*p.qty;return `• ${p.name} × ${p.qty} = ${fmt(p.price*p.qty)}`}).join('\n');openWA(`Hi KTECH Mart, I want to order:\n\n${items}\n\n*Total: ${fmt(total)}*\n\nPlease confirm price, availability and delivery details.`)}
 window.openWA=openWA;window.orderViaWA=orderViaWA;window.orderCartViaWA=orderCartViaWA;
 // send the contact message to the shop WhatsApp
 function submitContact(e){e.preventDefault();const fd=new FormData(e.target);openWA(`Hi KTECH Mart,\n\n${fd.get('message')}\n\nName: ${fd.get('name')}\nPhone: ${fd.get('phone')}\nEmail: ${fd.get('email')}`);toast('Press Send in WhatsApp to send your message.')}
