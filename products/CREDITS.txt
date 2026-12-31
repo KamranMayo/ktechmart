@@ -50,3 +50,5 @@ ice-apc-bx650li.webp | https://icecat.biz/en/p/x/x/x-30271734.html
 ice-apc-bx1100li.webp | https://icecat.biz/en/p/x/x/x-77680476.html
 
 cc-macbook-air-m5.webp | "M5 Macbook Air 13 Sky Blue model" by Kyu3a, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), cropped and resized | https://commons.wikimedia.org/wiki/File:M5_Macbook_Air_13_Sky_Blue_model.jpg
+
+3d-*.webp | own 3D drawings by KTECH Mart
