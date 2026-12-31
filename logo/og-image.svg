@@ -40,5 +40,5 @@
   <!-- Brand name and tagline -->
   <text x="270" y="140" font-family="Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#1D1D1F" letter-spacing="-1">KTECH Mart</text>
   <text x="270" y="180" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#0066CC" letter-spacing="0.5">Pakistan's IT Products Store</text>
-  <text x="270" y="220" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#6E6E73">Laptops · Desktops · Networking · Accessories · Free Delivery</text>
+  <text x="270" y="220" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#6E6E73">Laptops · Desktops · Networking · Accessories · Delivery Across Pakistan</text>
 </svg>

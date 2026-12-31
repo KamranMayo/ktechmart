@@ -50,5 +50,5 @@
 
   <!-- CTA -->
   <rect x="340" y="880" width="400" height="80" rx="40" fill="url(#accent)"/>
-  <text x="540" y="930" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="white">Shop Now · Free Delivery</text>
+  <text x="540" y="930" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="white">Shop Now · We Deliver</text>
 </svg>
