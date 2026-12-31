@@ -361,7 +361,7 @@
   <div class="section-head"><div><h2>Why Shop with KTECH Mart</h2><p>Service that keeps you buying, not browsing.</p></div></div>
   <div class="features">
     <div class="feature"><div class="icon">🚚</div><h3>Free Fast Shipping</h3><p>Free next-day delivery on orders over Rs 10,000. Same-day dispatch before 3 PM.</p></div>
-    <div class="feature"><div class="icon">🛡</div><h3>2-Year Warranty</h3><p>Every product covered with a free extended warranty and local RMA support.</p></div>
+    <div class="feature"><div class="icon">🛡</div><h3>Manufacturer Warranty</h3><p>Products carry the manufacturer's warranty where applicable. Ask us for the exact period before you buy.</p></div>
     <div class="feature"><div class="icon">⚡</div><h3>Expert Support</h3><p>Chat, call or email us for help choosing the right product.</p></div>
     <div class="feature"><div class="icon">🔒</div><h3>Secure Payments</h3><p>COD, Bank transfer, JazzCash/EasyPaisa or card. 256-bit SSL.</p></div>
   </div>
@@ -387,7 +387,7 @@
   <div class="section-head" style="justify-content:center;text-align:center"><div><h2>KTECH Mart FAQs</h2><p>Everything about ordering from KTECH Mart — delivery, warranty, returns and payment.</p></div></div>
   <div class="faq-list">
     <details class="faq-item" open><summary>Do you deliver all over Pakistan?</summary><div class="answer">Yes — we deliver to every major city via TCS, M&P and Leopards. Free delivery on orders over Rs 10,000. Smaller orders have a flat Rs 250 shipping fee.</div></details>
-    <details class="faq-item"><summary>Are your products original?</summary><div class="answer">100%. Every product is sourced from authorized distributors and comes with the manufacturer's warranty plus our own 2-year warranty on most items.</div></details>
+    <details class="faq-item"><summary>Are your products original?</summary><div class="answer">100%. Every product is sourced from authorized distributors and comes with the manufacturer's warranty where applicable. The period depends on the brand and product — ask us before you order.</div></details>
     <details class="faq-item"><summary>What payment methods do you accept?</summary><div class="answer">Cash on Delivery, Bank transfer (Meezan, HBL, UBL), JazzCash, EasyPaisa, Debit/Credit cards, and 3-month installments through select banks.</div></details>
     <details class="faq-item"><summary>What is your return policy?</summary><div class="answer">7-day easy return if the product is unused and in original packaging. Defective items can be returned within 30 days for a full replacement.</div></details>
     <details class="faq-item"><summary>Do you offer bulk / corporate discounts?</summary><div class="answer">Yes — discounts start from orders of Rs 50,000+. Contact us via WhatsApp for a custom quote with GST invoice.</div></details>
@@ -543,7 +543,7 @@ document.getElementById('closeCart').addEventListener('click',closeCart);
 document.getElementById('overlay').addEventListener('click',closeCart);
 function openProductModal(id){
   const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
-  document.getElementById('productModalContent').innerHTML=`<button class="close-modal" onclick="closeProductModal()">×</button><div class="modal-grid"><div class="modal-thumb" style="font-size:120px">${p.icon}</div><div class="modal-info"><span class="cat-name" style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:600">${p.cat}</span><h2>${p.name}</h2><div class="price">${p.was?`<span class="was">${fmt(p.was)}</span>`:''}${fmt(p.price)}</div><p style="color:var(--muted);font-size:14.5px;line-height:1.6">Original, authorized product with manufacturer warranty plus our 2-year extended warranty. In stock, ships within 24 hours across Pakistan.</p><div class="modal-actions"><button class="btn btn-primary" onclick="addToCart(${p.id});closeProductModal()">Add to Cart</button><button class="btn btn-wa" onclick="orderViaWA(${p.id})">Order on WhatsApp</button></div></div></div>`;
+  document.getElementById('productModalContent').innerHTML=`<button class="close-modal" onclick="closeProductModal()">×</button><div class="modal-grid"><div class="modal-thumb" style="font-size:120px">${p.icon}</div><div class="modal-info"><span class="cat-name" style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:600">${p.cat}</span><h2>${p.name}</h2><div class="price">${p.was?`<span class="was">${fmt(p.was)}</span>`:''}${fmt(p.price)}</div><p style="color:var(--muted);font-size:14.5px;line-height:1.6">Original product with manufacturer warranty where applicable. In stock, ships within 24 hours across Pakistan.</p><div class="modal-actions"><button class="btn btn-primary" onclick="addToCart(${p.id});closeProductModal()">Add to Cart</button><button class="btn btn-wa" onclick="orderViaWA(${p.id})">Order on WhatsApp</button></div></div></div>`;
   document.getElementById('productModal').classList.add('open');
 }
 function closeProductModal(){document.getElementById('productModal').classList.remove('open')}
