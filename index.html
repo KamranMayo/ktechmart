@@ -149,9 +149,6 @@
   .btn-primary:hover{background:#005BB5}
   .btn-wa{background:transparent;border:1px solid var(--accent);color:var(--accent)}
   .btn-wa:hover{background:var(--accent);color:white}
-  .hero-stats{display:flex;gap:30px;margin-top:34px}
-  .hero-stats .stat strong{font-size:22px;display:block}
-  .hero-stats .stat span{color:var(--muted);font-size:13px}
   .hero-visual{position:relative;aspect-ratio:1/.9;border-radius:30px;background:linear-gradient(145deg,#F5F5F7,#E8E8ED);padding:40px;box-shadow:var(--shadow);overflow:hidden}
   .hero-visual::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%,rgba(0,102,204,.08),transparent 50%),radial-gradient(circle at 70% 70%,rgba(159,47,255,.06),transparent 50%);animation:spin 24s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
@@ -188,8 +185,6 @@
   .product .cat-name{color:var(--muted);font-size:12px;font-weight:400}
   .product h3{font-size:17px;margin:0;font-weight:600;line-height:1.23;letter-spacing:-.022em;cursor:pointer}
   .product h3:hover{color:var(--accent)}
-  .product .rating{color:#FFB400;font-size:12px}
-  .product .rating span{color:var(--muted);margin-left:4px}
   .product .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;gap:8px}
   .product .price{font-size:19px;font-weight:600;color:var(--price);letter-spacing:-.022em}
   .product .price .was{font-size:13px;color:var(--muted);text-decoration:line-through;margin-right:6px;font-weight:400}
@@ -213,14 +208,6 @@
   .info-card .ico{width:42px;height:42px;border-radius:50%;background:var(--tile);display:grid;place-items:center;color:var(--accent);flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
   .info-card strong{display:block;font-size:14px;margin-bottom:3px}
   .info-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
-  .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .testimonial{background:var(--bg-2);border-radius:18px;padding:30px}
-  .testimonial .stars{color:#FFB400;font-size:14px;margin-bottom:14px}
-  .testimonial p{margin:0 0 18px;font-size:17px;line-height:1.47;color:var(--text);letter-spacing:-.022em}
-  .testimonial .who{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--border)}
-  .testimonial .avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#9F2FFF);display:grid;place-items:center;color:white;font-weight:600;font-size:15px}
-  .testimonial .meta strong{display:block;font-size:14px}
-  .testimonial .meta small{color:var(--muted);font-size:12px}
   .faq-list{display:grid;gap:10px;max-width:800px;margin:0 auto}
   .faq-item{background:var(--bg-2);border-radius:18px;overflow:hidden}
   .faq-item summary{list-style:none;padding:24px 28px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:17px;letter-spacing:-.022em}
@@ -244,13 +231,6 @@
   .contact-form input:focus,.contact-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(0,102,204,.15)}
   .contact-form textarea{min-height:110px;resize:vertical}
   .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .cta{background:#1D1D1F;border-radius:30px;padding:60px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;color:white}
-  .cta h2{color:white;font-size:30px;margin:0 0 10px}
-  .cta p{color:#86868B;margin:0 0 18px}
-  .cta .form{display:flex;gap:8px}
-  .cta input{flex:1;min-width:0;padding:14px 18px;border-radius:12px;border:1px solid #424245;background:#2C2C2E;color:white;font-size:15px;outline:none}
-  .cta input::placeholder{color:#86868B}
-  .cta input:focus{border-color:white}
   footer{border-top:1px solid var(--border);background:var(--bg-2);color:var(--muted);padding:40px 0 30px;font-size:12px;letter-spacing:-.01em}
   footer .brand{color:var(--text)}
   footer p{color:var(--muted)}
@@ -326,7 +306,7 @@
   [data-theme="dark"] .hero h1 span{background-image:linear-gradient(90deg,#5AA9FF,#C084FC)}
   [data-theme="dark"] :is(.hero-visual,.modal-thumb){background:linear-gradient(145deg,#1E293B,#0F172A)}
   .product .foot{flex-wrap:wrap}
-  @media (max-width:960px){.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.cats{grid-template-columns:repeat(3,1fr)}.products,.features,.testimonials,.footer-grid{grid-template-columns:repeat(2,1fr)}.cta{grid-template-columns:1fr;padding:30px}.nav-links,.search{display:none}.mobile-toggle{display:block}.wa-nav span{display:none}.modal-grid{grid-template-columns:1fr}
+  @media (max-width:960px){.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.cats{grid-template-columns:repeat(3,1fr)}.products,.features,.footer-grid{grid-template-columns:repeat(2,1fr)}.nav-links,.search{display:none}.mobile-toggle{display:block}.wa-nav span{display:none}.modal-grid{grid-template-columns:1fr}
     .nav-inner{flex-wrap:wrap;padding:8px 20px;gap:0}.nav-actions{margin-left:auto;gap:4px}
     .icon-btn,.wa-nav,.cart-btn,.mobile-toggle{min-width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center}
     .nav.open .search{display:flex;order:2;width:100%;margin-top:8px;padding:10px 14px;background:var(--bg-2);border:1px solid var(--border);border-radius:12px}
@@ -334,7 +314,7 @@
     .nav.open .nav-links{display:flex;flex-direction:column;gap:0;order:3;flex:none;width:100%;margin:6px 0 0}
     .nav.open .nav-links a{font-size:16px;padding:12px 2px;opacity:1;border-top:1px solid var(--border)}
     .nav.open .nav-links a:first-child{border-top:0}}
-  @media (max-width:500px){.product .foot{flex-direction:column;align-items:stretch}.product .btns .add{flex:1}.cats{grid-template-columns:1fr 1fr}.features,.testimonials{grid-template-columns:1fr}.cta .form{flex-wrap:wrap}.product .price{white-space:nowrap}.product .price .was{display:block}.footer-grid{grid-template-columns:1fr}.cart-drawer{width:100%}.form-row,.pay-group,.co-actions{grid-template-columns:1fr}.wa-float{bottom:20px;right:20px;width:56px;height:56px}.wa-tooltip{display:none}}
+  @media (max-width:500px){.product .foot{flex-direction:column;align-items:stretch}.product .btns .add{flex:1}.cats{grid-template-columns:1fr 1fr}.features{grid-template-columns:1fr}.product .price{white-space:nowrap}.product .price .was{display:block}.footer-grid{grid-template-columns:1fr}.cart-drawer{width:100%}.form-row,.pay-group,.co-actions{grid-template-columns:1fr}.wa-float{bottom:20px;right:20px;width:56px;height:56px}.wa-tooltip{display:none}}
 </style>
 </head>
 <body data-theme="light">
@@ -374,7 +354,6 @@
       <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now ›</button>
       <button class="btn btn-wa" onclick="openWA('Hi, I need help choosing a product.')">Chat on WhatsApp</button>
     </div>
-    <div class="hero-stats"><div class="stat"><strong>12k+</strong><span>Happy customers</span></div><div class="stat"><strong>500+</strong><span>Products in stock</span></div><div class="stat"><strong>24/7</strong><span>Expert support</span></div></div>
   </div>
   <div class="hero-visual"></div>
 </div></header>
@@ -400,7 +379,7 @@
   <div class="features">
     <div class="feature"><div class="icon">🚚</div><h3>Free Fast Shipping</h3><p>Free next-day delivery on orders over Rs 10,000. Same-day dispatch before 3 PM.</p></div>
     <div class="feature"><div class="icon">🛡</div><h3>2-Year Warranty</h3><p>Every product covered with a free extended warranty and local RMA support.</p></div>
-    <div class="feature"><div class="icon">⚡</div><h3>Expert Support</h3><p>Chat, call or email our certified techs. Average reply time: under 2 minutes.</p></div>
+    <div class="feature"><div class="icon">⚡</div><h3>Expert Support</h3><p>Chat, call or email us for help choosing the right product.</p></div>
     <div class="feature"><div class="icon">🔒</div><h3>Secure Payments</h3><p>COD, Bank transfer, JazzCash/EasyPaisa or card. 256-bit SSL.</p></div>
   </div>
 </div></section>
@@ -409,25 +388,16 @@
   <div class="about-grid">
     <div>
       <span class="eyebrow">About Us</span>
-      <h2>About KTECH Mart — Pakistan's trusted IT partner since 2012</h2>
-      <p style="color:var(--muted);font-size:16px">KTECH Mart started as a small repair shop in Lahore and today serves 12,000+ customers across Pakistan with original hardware, honest prices, and after-sales support that actually responds.</p>
+      <h2>About KTECH Mart — your IT partner in Pakistan</h2>
+      <p style="color:var(--muted);font-size:16px">KTECH Mart supplies IT products across Pakistan with original hardware, honest prices, and after-sales support that actually responds.</p>
       <ul class="about-features"><li>100% original products, not refurbished</li><li>Pre-sale consultation for bulk and corporate orders</li><li>In-house technicians for installation & setup</li><li>Secure packaging and insured delivery</li></ul>
       <button class="btn btn-primary" onclick="document.getElementById('contact-section').scrollIntoView({behavior:'smooth'})">Get a Custom Quote</button>
     </div>
     <div class="about-info">
       <div class="info-card"><div class="ico">📍</div><div><strong>Visit Store</strong><p>Shop #42, Hall Road, Lahore, Pakistan</p></div></div>
       <div class="info-card"><div class="ico">🕐</div><div><strong>Opening Hours</strong><p>Mon – Sat: 10:00 AM – 9:00 PM<br>Sunday: Closed</p></div></div>
-      <div class="info-card"><div class="ico">📞</div><div><strong>Call / WhatsApp</strong><p>+92 318 4828407<br>Reply within 2 minutes</p></div></div>
+      <div class="info-card"><div class="ico">📞</div><div><strong>Call / WhatsApp</strong><p>+92 318 4828407</p></div></div>
     </div>
-  </div>
-</div></section>
-
-<section id="reviews"><div class="container">
-  <div class="section-head"><div><h2>KTECH Mart Customer Reviews</h2><p>Real reviews from real Pakistanis who shop at KTECH Mart.</p></div></div>
-  <div class="testimonials">
-    <div class="testimonial"><div class="stars">★★★★★</div><p>"Ordered a Dell laptop on Monday, delivered Tuesday in Lahore. Original piece, proper warranty card, and the staff helped me set up Windows for free. 10/10."</p><div class="who"><div class="avatar">AH</div><div class="meta"><strong>Ahmed Hassan</strong><small>Lahore · Freelancer</small></div></div></div>
-    <div class="testimonial"><div class="stars">★★★★★</div><p>"I run a small office of 15 PCs. Bought the entire networking setup from KTECH Mart. Installation included. Prices beat the market by 8-10%."</p><div class="who"><div class="avatar">FS</div><div class="meta"><strong>Fatima Siddiqui</strong><small>Karachi · Business Owner</small></div></div></div>
-    <div class="testimonial"><div class="stars">★★★★★</div><p>"I had a dead motherboard. Their technician diagnosed over WhatsApp, quoted honestly, and had it fixed in 2 days. Nobody else even picked up my calls."</p><div class="who"><div class="avatar">US</div><div class="meta"><strong>Usman Sheikh</strong><small>Islamabad · Gamer</small></div></div></div>
   </div>
 </div></section>
 
@@ -444,13 +414,13 @@
 </div></section>
 
 <section id="contact-section"><div class="container">
-  <div class="section-head"><div><h2>Contact KTECH Mart</h2><p>Have a bulk order or need advice from KTECH Mart? Message us and we'll reply within 2 hours.</p></div></div>
+  <div class="section-head"><div><h2>Contact KTECH Mart</h2><p>Have a bulk order or need advice from KTECH Mart? Message us and we'll get back to you.</p></div></div>
   <div class="contact-grid">
     <div>
       <div class="contact-channels">
         <div class="channel wa" onclick="openWA('Hi KTECH Mart, I have a query.')"><div class="ico">💬</div><div><strong>WhatsApp Chat</strong><small>+92 318 4828407 · Fastest reply</small></div></div>
         <a class="channel call" href="tel:+923184828407"><div class="ico">📞</div><div><strong>Call Us</strong><small>+92 318 4828407 · Mon-Sat 10AM-9PM</small></div></a>
-        <a class="channel email" href="mailto:kamrantechmart@gmail.com"><div class="ico">✉</div><div><strong>Email Us</strong><small>kamrantechmart@gmail.com · Reply in 2 hrs</small></div></a>
+        <a class="channel email" href="mailto:kamrantechmart@gmail.com"><div class="ico">✉</div><div><strong>Email Us</strong><small>kamrantechmart@gmail.com</small></div></a>
       </div>
     </div>
     <form class="contact-form" onsubmit="submitContact(event)">
@@ -462,19 +432,6 @@
   </div>
 </div></section>
 
-<section><div class="container">
-  <div class="cta">
-    <div>
-      <h2>Get 10% off your first order</h2>
-      <p>Subscribe to our newsletter for deals, new launches and tech guides. No spam.</p>
-      <form class="form" onsubmit="event.preventDefault();toast('Thanks! Check your inbox for your discount code.')">
-        <input type="email" placeholder="you@company.com" required/><button class="btn btn-primary" type="submit">Subscribe</button>
-      </form>
-    </div>
-    <div style="text-align:center;font-size:120px">🎁</div>
-  </div>
-</div></section>
-
 <footer id="contact"><div class="container">
   <div class="footer-grid">
     <div>
@@ -482,7 +439,7 @@
         <svg viewBox="0 0 80 80" width="36" height="36"><defs><linearGradient id="fg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#00D9A3"/><stop offset="1" stop-color="#0066CC"/></linearGradient></defs><line x1="40" y1="40" x2="14" y2="14" stroke="#D2D2D7" stroke-width="1.5"/><line x1="40" y1="40" x2="66" y2="14" stroke="#D2D2D7" stroke-width="1.5"/><line x1="40" y1="40" x2="14" y2="66" stroke="#D2D2D7" stroke-width="1.5"/><line x1="40" y1="40" x2="66" y2="66" stroke="#D2D2D7" stroke-width="1.5"/><circle cx="14" cy="14" r="5" fill="#0066CC"/><circle cx="66" cy="14" r="5" fill="#0066CC"/><circle cx="14" cy="66" r="5" fill="#0066CC"/><circle cx="66" cy="66" r="5" fill="#0066CC"/><circle cx="40" cy="40" r="22" fill="url(#fg)"/><path d="M33 29 L33 51 M48 29 L34 40 L48 51" fill="none" stroke="white" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
         KTECH Mart
       </div>
-      <p>Your trusted IT products store since 2012. Original hardware, honest prices, after-sales support that responds.</p>
+      <p>Your IT products store in Pakistan. Original hardware, honest prices, after-sales support that responds.</p>
       <div class="socials"><a href="#" aria-label="Twitter">𝕏</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◉</a><a href="#" aria-label="WhatsApp" onclick="openWA('Hi, saw you on KTECH Mart.');return false">W</a></div>
     </div>
     <div><h4>Shop</h4><ul><li>Laptops</li><li>Desktops</li><li>Components</li><li>Networking</li><li>Accessories</li></ul></div>
@@ -523,56 +480,55 @@
 <button class="wa-float" onclick="openWA('Hi KTECH Mart, I have a question about your products.')" aria-label="Chat on WhatsApp">
   <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12.1.1C5.6.1.3 5.4.3 11.9c0 2.1.6 4.1 1.6 5.9L.2 23.9l6.3-1.6c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.3-6.1-3.4-8.4ZM12.1 21.9c-1.7 0-3.4-.5-4.9-1.4l-.3-.2-3.6.9.9-3.6-.2-.3c-1-1.5-1.5-3.3-1.5-5.1C2.5 6.6 6.8 2.3 12.1 2.3s9.6 4.3 9.6 9.6-4.3 10-9.6 10Zm5.5-7.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.8.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3Z"/></svg>
   <span class="wa-badge">1</span>
-  <span class="wa-tooltip">Chat with us — reply in 2 min</span>
+  <span class="wa-tooltip">Chat with us on WhatsApp</span>
 </button>
 
 <script>
 const WA_NUMBER='923184828407';
 const CATEGORIES=[
-  {name:'Laptops',icon:'💻',count:94},{name:'Desktops',icon:'🖥',count:58},{name:'Networking',icon:'📡',count:72},
-  {name:'Components',icon:'🔧',count:132},{name:'Accessories',icon:'🖱',count:186},{name:'Printers',icon:'🖨',count:41},
-  {name:'Spare Parts',icon:'⚙',count:67},{name:'Storage & NAS',icon:'💾',count:54},{name:'Monitors',icon:'🖥',count:63},
-  {name:'UPS & Power',icon:'🔋',count:38},{name:'CCTV',icon:'📹',count:49},{name:'Projectors',icon:'📽',count:24},
-  {name:'Gaming Gear',icon:'🎮',count:82},{name:'Mobile Accessories',icon:'📱',count:96}
+  {name:'Laptops',icon:'💻'},{name:'Desktops',icon:'🖥'},{name:'Networking',icon:'📡'},
+  {name:'Components',icon:'🔧'},{name:'Accessories',icon:'🖱'},{name:'Printers',icon:'🖨'},
+  {name:'Spare Parts',icon:'⚙'},{name:'Storage & NAS',icon:'💾'},{name:'Monitors',icon:'🖥'},
+  {name:'UPS & Power',icon:'🔋'},{name:'CCTV',icon:'📹'},{name:'Projectors',icon:'📽'},
+  {name:'Gaming Gear',icon:'🎮'},{name:'Mobile Accessories',icon:'📱'}
 ];
 const PRODUCTS=[
-  {id:1,cat:'Laptops',name:'ProBook X15 — 16" i7 / 32GB / 1TB SSD',price:519000,was:589000,tag:'hot',rating:4.8,reviews:412,icon:'💻'},
-  {id:2,cat:'Laptops',name:'UltraSlim 14 — Ryzen 7 / 16GB / 512GB',price:279000,was:335000,tag:'sale',rating:4.6,reviews:287,icon:'💻'},
-  {id:3,cat:'Laptops',name:'GameForce RTX 4070 Gaming Laptop',price:645000,was:null,tag:'new',rating:4.9,reviews:156,icon:'💻'},
-  {id:4,cat:'Desktops',name:'PowerTower Pro — i9 / 64GB / RTX 4080',price:779000,was:889000,tag:'hot',rating:4.9,reviews:98,icon:'🖥'},
-  {id:5,cat:'Desktops',name:'Compact Business Mini PC',price:185000,was:null,tag:null,rating:4.4,reviews:203,icon:'🖥'},
-  {id:6,cat:'Networking',name:'MeshPro Wi-Fi 6E Router (3-pack)',price:125000,was:154000,tag:'sale',rating:4.7,reviews:521,icon:'📡'},
-  {id:7,cat:'Networking',name:'24-Port Gigabit Managed Switch',price:92000,was:null,tag:null,rating:4.8,reviews:84,icon:'📡'},
-  {id:8,cat:'Networking',name:'Rackmount Firewall Appliance',price:249000,was:null,tag:'new',rating:4.9,reviews:37,icon:'📡'},
-  {id:9,cat:'Components',name:'RTX 4070 Super 12GB Graphics Card',price:174000,was:195000,tag:'sale',rating:4.8,reviews:342,icon:'🔧'},
-  {id:10,cat:'Components',name:'NVMe Gen4 SSD — 2TB',price:49500,was:62500,tag:'sale',rating:4.7,reviews:678,icon:'🔧'},
-  {id:11,cat:'Components',name:'DDR5 32GB (2x16) 6000MHz RAM Kit',price:38500,was:null,tag:null,rating:4.6,reviews:412,icon:'🔧'},
-  {id:12,cat:'Accessories',name:'Ergo Mechanical Keyboard — RGB',price:42500,was:49900,tag:'sale',rating:4.8,reviews:901,icon:'⌨'},
-  {id:13,cat:'Accessories',name:'Studio Noise-Cancelling Headphones',price:69900,was:null,tag:'new',rating:4.7,reviews:238,icon:'🎧'},
-  {id:14,cat:'Accessories',name:'Pro Wireless Mouse — 8K DPI',price:24900,was:null,tag:null,rating:4.5,reviews:1204,icon:'🖱'},
-  {id:15,cat:'Printers',name:'ColorJet Pro All-in-One Laser Printer',price:139500,was:179000,tag:'hot',rating:4.6,reviews:167,icon:'🖨'},
-  {id:16,cat:'Printers',name:'Compact Mono Laser Printer',price:52500,was:null,tag:null,rating:4.4,reviews:328,icon:'🖨'},
-  {id:17,cat:'Spare Parts',name:'Laptop Battery — OEM Replacement',price:8500,was:null,tag:null,rating:4.5,reviews:421,icon:'🔋'},
-  {id:18,cat:'Spare Parts',name:'Laptop AC Adapter / Charger 65W',price:4500,was:5800,tag:'sale',rating:4.6,reviews:612,icon:'🔌'},
-  {id:19,cat:'Storage & NAS',name:'Seagate IronWolf 4TB NAS HDD',price:38500,was:null,tag:null,rating:4.7,reviews:412,icon:'💾'},
-  {id:20,cat:'Storage & NAS',name:'Samsung 870 EVO 1TB SATA SSD',price:24500,was:28000,tag:'sale',rating:4.8,reviews:892,icon:'💾'},
-  {id:21,cat:'Monitors',name:'Dell 24" FHD IPS Monitor',price:42000,was:null,tag:null,rating:4.6,reviews:567,icon:'🖥'},
-  {id:22,cat:'Monitors',name:'LG 27" 4K UltraFine Monitor',price:128000,was:null,tag:'new',rating:4.8,reviews:201,icon:'🖥'},
-  {id:23,cat:'UPS & Power',name:'APC Back-UPS 1500VA',price:32500,was:null,tag:null,rating:4.7,reviews:491,icon:'🔋'},
-  {id:24,cat:'CCTV',name:'Hikvision 2MP Dome IP Camera',price:7500,was:null,tag:null,rating:4.7,reviews:634,icon:'📹'},
-  {id:25,cat:'CCTV',name:'CP Plus 8-Camera CCTV Kit',price:89000,was:105000,tag:'hot',rating:4.8,reviews:198,icon:'📹'},
-  {id:26,cat:'Projectors',name:'Epson EB-X49 XGA Projector',price:125000,was:null,tag:null,rating:4.6,reviews:142,icon:'📽'},
-  {id:27,cat:'Gaming Gear',name:'Razer BlackWidow V4 Mech Keyboard',price:52000,was:null,tag:'new',rating:4.8,reviews:276,icon:'🎮'},
-  {id:28,cat:'Gaming Gear',name:'Logitech G Pro X Wireless Headset',price:45000,was:null,tag:null,rating:4.7,reviews:412,icon:'🎧'},
-  {id:29,cat:'Mobile Accessories',name:'20W USB-C Fast Charger',price:2800,was:null,tag:null,rating:4.5,reviews:3421,icon:'🔌'},
-  {id:30,cat:'Mobile Accessories',name:'Anker PowerCore 20K Power Bank',price:12500,was:15000,tag:'sale',rating:4.8,reviews:921,icon:'🔋'},
+  {id:1,cat:'Laptops',name:'ProBook X15 — 16" i7 / 32GB / 1TB SSD',price:519000,was:589000,tag:'hot',icon:'💻'},
+  {id:2,cat:'Laptops',name:'UltraSlim 14 — Ryzen 7 / 16GB / 512GB',price:279000,was:335000,tag:'sale',icon:'💻'},
+  {id:3,cat:'Laptops',name:'GameForce RTX 4070 Gaming Laptop',price:645000,was:null,tag:'new',icon:'💻'},
+  {id:4,cat:'Desktops',name:'PowerTower Pro — i9 / 64GB / RTX 4080',price:779000,was:889000,tag:'hot',icon:'🖥'},
+  {id:5,cat:'Desktops',name:'Compact Business Mini PC',price:185000,was:null,tag:null,icon:'🖥'},
+  {id:6,cat:'Networking',name:'MeshPro Wi-Fi 6E Router (3-pack)',price:125000,was:154000,tag:'sale',icon:'📡'},
+  {id:7,cat:'Networking',name:'24-Port Gigabit Managed Switch',price:92000,was:null,tag:null,icon:'📡'},
+  {id:8,cat:'Networking',name:'Rackmount Firewall Appliance',price:249000,was:null,tag:'new',icon:'📡'},
+  {id:9,cat:'Components',name:'RTX 4070 Super 12GB Graphics Card',price:174000,was:195000,tag:'sale',icon:'🔧'},
+  {id:10,cat:'Components',name:'NVMe Gen4 SSD — 2TB',price:49500,was:62500,tag:'sale',icon:'🔧'},
+  {id:11,cat:'Components',name:'DDR5 32GB (2x16) 6000MHz RAM Kit',price:38500,was:null,tag:null,icon:'🔧'},
+  {id:12,cat:'Accessories',name:'Ergo Mechanical Keyboard — RGB',price:42500,was:49900,tag:'sale',icon:'⌨'},
+  {id:13,cat:'Accessories',name:'Studio Noise-Cancelling Headphones',price:69900,was:null,tag:'new',icon:'🎧'},
+  {id:14,cat:'Accessories',name:'Pro Wireless Mouse — 8K DPI',price:24900,was:null,tag:null,icon:'🖱'},
+  {id:15,cat:'Printers',name:'ColorJet Pro All-in-One Laser Printer',price:139500,was:179000,tag:'hot',icon:'🖨'},
+  {id:16,cat:'Printers',name:'Compact Mono Laser Printer',price:52500,was:null,tag:null,icon:'🖨'},
+  {id:17,cat:'Spare Parts',name:'Laptop Battery — OEM Replacement',price:8500,was:null,tag:null,icon:'🔋'},
+  {id:18,cat:'Spare Parts',name:'Laptop AC Adapter / Charger 65W',price:4500,was:5800,tag:'sale',icon:'🔌'},
+  {id:19,cat:'Storage & NAS',name:'Seagate IronWolf 4TB NAS HDD',price:38500,was:null,tag:null,icon:'💾'},
+  {id:20,cat:'Storage & NAS',name:'Samsung 870 EVO 1TB SATA SSD',price:24500,was:28000,tag:'sale',icon:'💾'},
+  {id:21,cat:'Monitors',name:'Dell 24" FHD IPS Monitor',price:42000,was:null,tag:null,icon:'🖥'},
+  {id:22,cat:'Monitors',name:'LG 27" 4K UltraFine Monitor',price:128000,was:null,tag:'new',icon:'🖥'},
+  {id:23,cat:'UPS & Power',name:'APC Back-UPS 1500VA',price:32500,was:null,tag:null,icon:'🔋'},
+  {id:24,cat:'CCTV',name:'Hikvision 2MP Dome IP Camera',price:7500,was:null,tag:null,icon:'📹'},
+  {id:25,cat:'CCTV',name:'CP Plus 8-Camera CCTV Kit',price:89000,was:105000,tag:'hot',icon:'📹'},
+  {id:26,cat:'Projectors',name:'Epson EB-X49 XGA Projector',price:125000,was:null,tag:null,icon:'📽'},
+  {id:27,cat:'Gaming Gear',name:'Razer BlackWidow V4 Mech Keyboard',price:52000,was:null,tag:'new',icon:'🎮'},
+  {id:28,cat:'Gaming Gear',name:'Logitech G Pro X Wireless Headset',price:45000,was:null,tag:null,icon:'🎧'},
+  {id:29,cat:'Mobile Accessories',name:'20W USB-C Fast Charger',price:2800,was:null,tag:null,icon:'🔌'},
+  {id:30,cat:'Mobile Accessories',name:'Anker PowerCore 20K Power Bank',price:12500,was:15000,tag:'sale',icon:'🔋'},
 ];
 function fmt(n){return 'Rs '+Math.round(n).toLocaleString('en-PK')}
-function stars(r){const f=Math.round(r);return '★'.repeat(f)+'☆'.repeat(5-f)}
 const cart=new Map();
 let activeFilter='All',search='';
 function renderCats(){
-  document.getElementById('catsGrid').innerHTML=CATEGORIES.map(c=>`<div class="cat" data-cat="${c.name}"><div class="icon">${c.icon}</div><strong>${c.name}</strong><small>${c.count} items</small></div>`).join('');
+  document.getElementById('catsGrid').innerHTML=CATEGORIES.map(c=>`<div class="cat" data-cat="${c.name}"><div class="icon">${c.icon}</div><strong>${c.name}</strong></div>`).join('');
   document.querySelectorAll('.cat').forEach(cat=>cat.addEventListener('click',()=>{const n=cat.dataset.cat;const chip=document.querySelector(`.chip[data-filter="${n}"]`);if(chip){chip.click();document.getElementById('products').scrollIntoView({behavior:'smooth'})}}));
 }
 function renderFilters(){
@@ -585,7 +541,7 @@ function render(){
   const list=PRODUCTS.filter(p=>(activeFilter==='All'||p.cat===activeFilter)&&(q===''||p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
   const grid=document.getElementById('productsGrid');
   if(list.length===0){grid.innerHTML=`<div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--muted)">No products match your search.</div>`;return}
-  grid.innerHTML=list.map(p=>`<article class="product"><div class="thumb" onclick="openProductModal(${p.id})">${p.tag?`<span class="tag ${p.tag}">${p.tag.toUpperCase()}</span>`:''}<div style="font-size:72px">${p.icon}</div></div><div class="info"><span class="cat-name">${p.cat}</span><h3 onclick="openProductModal(${p.id})">${p.name}</h3><div class="rating">${stars(p.rating)}<span>${p.rating} (${p.reviews})</span></div><div class="foot"><div class="price">${p.was?`<span class="was">${fmt(p.was)}</span>`:''}${fmt(p.price)}</div><div class="btns"><button class="wa" onclick="orderViaWA(${p.id})" title="Order on WhatsApp">💬</button><button class="add" data-id="${p.id}">Add</button></div></div></div></article>`).join('');
+  grid.innerHTML=list.map(p=>`<article class="product"><div class="thumb" onclick="openProductModal(${p.id})">${p.tag?`<span class="tag ${p.tag}">${p.tag.toUpperCase()}</span>`:''}<div style="font-size:72px">${p.icon}</div></div><div class="info"><span class="cat-name">${p.cat}</span><h3 onclick="openProductModal(${p.id})">${p.name}</h3><div class="foot"><div class="price">${p.was?`<span class="was">${fmt(p.was)}</span>`:''}${fmt(p.price)}</div><div class="btns"><button class="wa" onclick="orderViaWA(${p.id})" title="Order on WhatsApp">💬</button><button class="add" data-id="${p.id}">Add</button></div></div></div></article>`).join('');
   grid.querySelectorAll('.add').forEach(btn=>btn.addEventListener('click',()=>addToCart(+btn.dataset.id,btn)));
 }
 document.getElementById('searchInput').addEventListener('input',e=>{search=e.target.value;render()});
@@ -606,7 +562,7 @@ document.getElementById('closeCart').addEventListener('click',closeCart);
 document.getElementById('overlay').addEventListener('click',closeCart);
 function openProductModal(id){
   const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
-  document.getElementById('productModalContent').innerHTML=`<button class="close-modal" onclick="closeProductModal()">×</button><div class="modal-grid"><div class="modal-thumb" style="font-size:120px">${p.icon}</div><div class="modal-info"><span class="cat-name" style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:600">${p.cat}</span><h2>${p.name}</h2><div class="rating" style="color:#FFB400;font-size:14px">${stars(p.rating)} <span style="color:var(--muted);margin-left:4px">${p.rating} · ${p.reviews} reviews</span></div><div class="price">${p.was?`<span class="was">${fmt(p.was)}</span>`:''}${fmt(p.price)}</div><p style="color:var(--muted);font-size:14.5px;line-height:1.6">Original, authorized product with manufacturer warranty plus our 2-year extended warranty. In stock, ships within 24 hours across Pakistan.</p><div class="modal-actions"><button class="btn btn-primary" onclick="addToCart(${p.id});closeProductModal()">Add to Cart</button><button class="btn btn-wa" onclick="orderViaWA(${p.id})">Order on WhatsApp</button></div></div></div>`;
+  document.getElementById('productModalContent').innerHTML=`<button class="close-modal" onclick="closeProductModal()">×</button><div class="modal-grid"><div class="modal-thumb" style="font-size:120px">${p.icon}</div><div class="modal-info"><span class="cat-name" style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:600">${p.cat}</span><h2>${p.name}</h2><div class="price">${p.was?`<span class="was">${fmt(p.was)}</span>`:''}${fmt(p.price)}</div><p style="color:var(--muted);font-size:14.5px;line-height:1.6">Original, authorized product with manufacturer warranty plus our 2-year extended warranty. In stock, ships within 24 hours across Pakistan.</p><div class="modal-actions"><button class="btn btn-primary" onclick="addToCart(${p.id});closeProductModal()">Add to Cart</button><button class="btn btn-wa" onclick="orderViaWA(${p.id})">Order on WhatsApp</button></div></div></div>`;
   document.getElementById('productModal').classList.add('open');
 }
 function closeProductModal(){document.getElementById('productModal').classList.remove('open')}
