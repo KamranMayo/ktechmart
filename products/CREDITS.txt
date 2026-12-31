@@ -28,3 +28,19 @@ gaming-mouse.webp | MatthiasHaltenhof | https://pixabay.com/photos/gaming-mouse-
 gaming-keyboard.webp | tianya1223 | https://pixabay.com/photos/keyboard-technology-office-internet-4759502/
 power-bank.webp | StockSnap | https://pixabay.com/photos/power-bank-battery-technology-925569/
 charger.webp | ReadyElements | https://pixabay.com/photos/two-pin-two-pin-plug-accessories-3509490/
+
+Database Right and Copyright (c) 2026 Icecat (data-sheet). All rights reserved.
+Pictures from Open Icecat (https://iceclog.com/open-content-license/), provided "as is" without warranty.
+Changed on 31 December 2026: cropped, resized and placed on a white square.
+ice-hp-probook-460.webp | https://icecat.biz/en/p/x/x/x-120398953.html
+ice-archer-c6.webp | https://icecat.biz/en/p/x/x/x-79344005.html
+ice-archer-ax23.webp | https://icecat.biz/en/p/x/x/x-93623605.html
+ice-epson-l3250.webp | https://icecat.biz/en/p/x/x/x-99497102.html
+ice-hp-65w-usb-c.webp | https://icecat.biz/en/p/x/x/x-36469343.html
+ice-adata-hd680.webp | https://icecat.biz/en/p/x/x/x-62342236.html
+ice-seagate-expansion.webp | https://icecat.biz/en/p/x/x/x-91280685.html
+ice-gigabyte-gs25f14.webp | https://icecat.biz/en/p/x/x/x-139090903.html
+ice-gigabyte-gs27qa.webp | https://icecat.biz/en/p/x/x/x-121364344.html
+ice-tapo-c200.webp | https://icecat.biz/en/p/x/x/x-114877629.html
+ice-tapo-c320ws.webp | https://icecat.biz/en/p/x/x/x-93002335.html
+ice-acer-x1123hp.webp | https://icecat.biz/en/p/x/x/x-77334785.html
