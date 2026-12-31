@@ -132,10 +132,13 @@
   .btn-primary:hover{background:#005BB5}
   .btn-wa{background:transparent;border:1px solid var(--accent);color:var(--accent)}
   .btn-wa:hover{background:var(--accent);color:white}
-  .hero-visual{position:relative;aspect-ratio:1/.9;border-radius:30px;background:linear-gradient(145deg,#F5F5F7,#E8E8ED);padding:40px;box-shadow:var(--shadow);overflow:hidden}
+  .hero-visual{position:relative;aspect-ratio:1/.9;border-radius:30px;background:linear-gradient(145deg,#F5F5F7,#E8E8ED);padding:20px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
   .hero-visual::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%,rgba(0,102,204,.08),transparent 50%),radial-gradient(circle at 70% 70%,rgba(159,47,255,.06),transparent 50%);animation:spin 24s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .hero-visual svg{position:relative;width:100%;height:100%}
+  .hero-visual a{position:relative;border-radius:18px;overflow:hidden;min-height:0;background:var(--tile)}
+  .hero-visual img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+  .hero-visual a:hover img{transform:scale(1.05)}
+  .hero-visual span{position:absolute;left:10px;bottom:10px;background:rgba(29,29,31,.85);color:white;padding:5px 12px;border-radius:980px;font-size:13px;font-weight:500}
   .brands{padding:30px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden}
   .brands-inner{display:flex;gap:60px;animation:scroll 30s linear infinite;color:var(--muted);font-weight:700;letter-spacing:1px}
   .brands-inner span{font-size:15px;opacity:.6}
@@ -221,8 +224,8 @@
   footer .brand{color:var(--text)}
   footer p{color:var(--muted)}
   footer .footer-grid h4{color:var(--text);font-size:14px;font-weight:600;margin:0 0 14px}
-  footer li{color:var(--muted);font-size:13.5px;cursor:pointer;padding:3px 0}
-  footer li:hover{color:var(--link);text-decoration:underline}
+  footer li a{color:var(--muted);font-size:13.5px;display:inline-block;padding:3px 0}
+  footer li a:hover{color:var(--link);text-decoration:underline}
   footer .socials a{background:transparent;border:1px solid var(--border);color:var(--muted);width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
   footer .socials a:hover{color:var(--accent);border-color:var(--accent)}
   .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
@@ -335,13 +338,13 @@
   <div>
     <span class="eyebrow">KTECH Mart • Pakistan's IT Store</span>
     <h1>Pro. <span>Powerful.</span><br>Yours to build.</h1>
-    <p class="lead"><strong>KTECH Mart</strong> — Pakistan's trusted store for laptops, desktops, networking gear, components and accessories. Business-grade service, consumer prices, free delivery across Pakistan.</p>
+    <p class="lead"><strong>KTECH Mart</strong> — Pakistan's trusted store for laptops, desktops, networking gear, components and accessories. Business-grade service, consumer prices, delivery across Pakistan.</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
       <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now ›</button>
       <button class="btn btn-wa" onclick="openWA('Hi, I need help choosing a product.')">Chat on WhatsApp</button>
     </div>
   </div>
-  <div class="hero-visual"></div>
+  <div class="hero-visual"><a href="#products" data-cat="Laptops"><img src="products/laptop.webp" alt=""/><span>Laptops</span></a><a href="#products" data-cat="Gaming Gear"><img src="products/gaming-keyboard.webp" alt=""/><span>Gaming Gear</span></a><a href="#products" data-cat="Printers"><img src="products/printer-epson.webp" alt=""/><span>Printers</span></a><a href="#products" data-cat="Networking"><img src="products/router.webp" alt=""/><span>Networking</span></a></div>
 </div></header>
 
 <div class="brands"><div class="brands-inner">
@@ -424,11 +427,11 @@
         KTECH Mart
       </div>
       <p>Your IT products store in Pakistan. Original hardware, honest prices, after-sales support that responds.</p>
-      <div class="socials"><a href="#" aria-label="Twitter">𝕏</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◉</a><a href="#" aria-label="WhatsApp" onclick="openWA('Hi, saw you on KTECH Mart.');return false">W</a></div>
+      <div class="socials"><a href="#" aria-label="WhatsApp" onclick="openWA('Hi, saw you on KTECH Mart.');return false">W</a></div>
     </div>
-    <div><h4>Shop</h4><ul><li>Laptops</li><li>Desktops</li><li>Components</li><li>Networking</li><li>Accessories</li></ul></div>
-    <div><h4>Support</h4><ul><li>Help Center</li><li>Shipping & Returns</li><li>Warranty</li><li>RMA Request</li><li>Contact Us</li></ul></div>
-    <div><h4>Company</h4><ul><li>About</li><li>Business Sales</li><li>Careers</li><li>Press</li><li>Privacy & Terms</li></ul></div>
+    <div><h4>Shop</h4><ul><li><a href="#products" data-cat="Laptops">Laptops</a></li><li><a href="#products" data-cat="Desktops">Desktops</a></li><li><a href="#products" data-cat="Components">Components</a></li><li><a href="#products" data-cat="Networking">Networking</a></li><li><a href="#products" data-cat="Accessories">Accessories</a></li></ul></div>
+    <div><h4>Support</h4><ul><li><a href="#faq">Help Center</a></li><li><a href="#faq">Shipping & Returns</a></li><li><a href="#features">Warranty</a></li><li><a href="#contact-section">Contact Us</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#contact-section">Business Sales</a></li></ul></div>
   </div>
   <div class="copyright">© 2026 KTECH Mart. All rights reserved.</div>
 </div></footer>
@@ -437,7 +440,7 @@
 <aside class="cart-drawer" id="cartDrawer">
   <div class="cart-header"><h3>Your Cart</h3><button class="close-cart" id="closeCart">×</button></div>
   <div class="cart-items" id="cartItems"><div class="cart-empty">Your cart is empty — add something to get started.</div></div>
-  <div class="cart-footer"><div class="cart-total">Total <strong id="cartTotal">Rs 0</strong></div><button class="btn btn-primary" onclick="openCheckout()">Checkout</button><button class="btn btn-wa" onclick="orderCartViaWA()">Order via WhatsApp</button></div>
+  <div class="cart-footer"><div class="order-line"><span>Delivery</span><span id="cartDelivery">-</span></div><div class="cart-total">Total <strong id="cartTotal">Rs 0</strong></div><button class="btn btn-primary" onclick="openCheckout()">Checkout</button><button class="btn btn-wa" onclick="orderCartViaWA()">Order via WhatsApp</button></div>
 </aside>
 
 <div class="modal" id="productModal"><div class="modal-backdrop" onclick="closeProductModal()"></div><div class="modal-content" id="productModalContent"></div></div>
@@ -515,6 +518,15 @@ const PRODUCTS=[
 function pic(p){return p.img?`<img class="pic" src="${p.img}" alt="${p.cat}" loading="lazy">`:p.icon}
 function fmt(n){return 'Rs '+Math.round(n).toLocaleString('en-PK')}
 const cart=new Map();
+// delivery rule in one place: free over FREE_OVER, else DELIVERY_FEE
+const FREE_OVER=10000,DELIVERY_FEE=250;
+function deliveryFor(sub){return sub>FREE_OVER?0:DELIVERY_FEE}
+function feeText(n){return n?fmt(n):'Free'}
+function totals(){const sub=[...cart.values()].reduce((a,b)=>a+b.price*b.qty,0),delivery=deliveryFor(sub);return {sub,delivery,total:sub+delivery}}
+function cartText(){const t=totals();return [...cart.values()].map(p=>`• ${p.name} × ${p.qty} = ${fmt(p.price*p.qty)}`).join('\n')+`\n\nDelivery: ${feeText(t.delivery)}\n*Total: ${fmt(t.total)}*`}
+// keep the cart after a refresh; saved by name, so price changes in the list are used
+function saveCart(){try{localStorage.setItem('ktm-cart',JSON.stringify([...cart.values()].map(p=>[p.name,p.qty])))}catch(e){}}
+function loadCart(){try{for(const [n,q] of JSON.parse(localStorage.getItem('ktm-cart')||'[]')){const p=PRODUCTS.find(x=>x.name===n);if(p&&Number.isInteger(q)&&q>0)cart.set(p.id,{...p,qty:q})}}catch(e){}}
 let activeFilter='All',search='';
 function renderCats(){
   document.getElementById('catsGrid').innerHTML=CATEGORIES.map(c=>`<div class="cat" data-cat="${c.name}"><div class="icon">${c.icon}</div><strong>${c.name}</strong></div>`).join('');
@@ -538,9 +550,10 @@ function addToCart(id,btn){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;if(c
 function renderCart(){
   const items=document.getElementById('cartItems'),count=document.getElementById('cartCount'),totalEl=document.getElementById('cartTotal');
   const n=[...cart.values()].reduce((a,b)=>a+b.qty,0);count.textContent=n;
-  if(cart.size===0){items.innerHTML=`<div class="cart-empty">Your cart is empty — add something to get started.</div>`;totalEl.textContent='Rs 0';return}
+  saveCart();
+  if(cart.size===0){items.innerHTML=`<div class="cart-empty">Your cart is empty — add something to get started.</div>`;totalEl.textContent='Rs 0';document.getElementById('cartDelivery').textContent='-';return}
   items.innerHTML=[...cart.values()].map(p=>`<div class="cart-item"><div class="mini" style="font-size:30px">${pic(p)}</div><div class="meta"><strong>${p.name}</strong><small>${p.cat}</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${p.qty}</span><button onclick="changeQty(${p.id},1)">+</button><button class="remove" onclick="removeItem(${p.id})" style="margin-left:auto">Remove</button></div></div><div class="price">${fmt(p.price*p.qty)}</div></div>`).join('');
-  const total=[...cart.values()].reduce((a,b)=>a+b.price*b.qty,0);totalEl.textContent=fmt(total);
+  const t=totals();totalEl.textContent=fmt(t.total);document.getElementById('cartDelivery').textContent=feeText(t.delivery);
 }
 window.changeQty=(id,d)=>{const it=cart.get(id);if(!it)return;it.qty+=d;if(it.qty<=0)cart.delete(id);renderCart()};
 window.removeItem=(id)=>{cart.delete(id);renderCart()};
@@ -558,19 +571,19 @@ function closeProductModal(){document.getElementById('productModal').classList.r
 window.openProductModal=openProductModal;window.closeProductModal=closeProductModal;
 function openCheckout(){
   if(cart.size===0){toast('Your cart is empty.');return}
-  let total=0;const summary=document.getElementById('orderSummary');
-  summary.innerHTML=[...cart.values()].map(p=>{total+=p.price*p.qty;return `<div class="order-line"><span>${p.name.split('—')[0]} × ${p.qty}</span><strong>${fmt(p.price*p.qty)}</strong></div>`}).join('')+`<div class="order-line" style="padding-top:10px;margin-top:6px;border-top:1px solid var(--border);font-size:15px"><span>Total</span><strong style="color:var(--accent);font-size:17px">${fmt(total)}</strong></div>`;
+  const t=totals(),summary=document.getElementById('orderSummary');
+  summary.innerHTML=[...cart.values()].map(p=>`<div class="order-line"><span>${p.name.split('—')[0]} × ${p.qty}</span><strong>${fmt(p.price*p.qty)}</strong></div>`).join('')+`<div class="order-line"><span>Delivery</span><strong>${feeText(t.delivery)}</strong></div><div class="order-line" style="padding-top:10px;margin-top:6px;border-top:1px solid var(--border);font-size:15px"><span>Total</span><strong style="color:var(--accent);font-size:17px">${fmt(t.total)}</strong></div>`;
   closeCart();document.getElementById('checkoutModal').classList.add('open');
 }
 function closeCheckout(){document.getElementById('checkoutModal').classList.remove('open')}
 window.openCheckout=openCheckout;window.closeCheckout=closeCheckout;
 document.getElementById('payGroup').addEventListener('click',e=>{const opt=e.target.closest('.pay-option');if(!opt)return;document.querySelectorAll('.pay-option').forEach(o=>o.classList.remove('active'));opt.classList.add('active')});
 // send the full order to the shop WhatsApp; cart is kept because the customer still has to press Send there
-function placeOrder(e){e.preventDefault();if(cart.size===0){toast('Your cart is empty.');return}const fd=new FormData(e.target),pay=document.querySelector('#payGroup .active').textContent;let total=0;const items=[...cart.values()].map(p=>{total+=p.price*p.qty;return `• ${p.name} × ${p.qty} = ${fmt(p.price*p.qty)}`}).join('\n');openWA(`Hi KTECH Mart, I want to order:\n\n${items}\n\n*Total: ${fmt(total)}*\n\nName: ${fd.get('name')}\nPhone: ${fd.get('phone')}\nEmail: ${fd.get('email')||'-'}\nCity: ${fd.get('city')} ${fd.get('postal')}\nAddress: ${fd.get('address')}\nPayment: ${pay}`);closeCheckout();toast('Press Send in WhatsApp to complete your order.')}
+function placeOrder(e){e.preventDefault();if(cart.size===0){toast('Your cart is empty.');return}const fd=new FormData(e.target),pay=document.querySelector('#payGroup .active').textContent;openWA(`Hi KTECH Mart, I want to order:\n\n${cartText()}\n\nName: ${fd.get('name')}\nPhone: ${fd.get('phone')}\nEmail: ${fd.get('email')||'-'}\nCity: ${fd.get('city')} ${fd.get('postal')}\nAddress: ${fd.get('address')}\nPayment: ${pay}`);closeCheckout();toast('Press Send in WhatsApp to complete your order.')}
 window.placeOrder=placeOrder;
 function openWA(message){window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`,'_blank')}
-function orderViaWA(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;openWA(`Hi KTECH Mart, I want to order:\n\n*${p.name}*\nCategory: ${p.cat}\nPrice: ${fmt(p.price)}\n\nPlease confirm price and availability.`)}
-function orderCartViaWA(){if(cart.size===0){toast('Your cart is empty.');return}let total=0;const items=[...cart.values()].map(p=>{total+=p.price*p.qty;return `• ${p.name} × ${p.qty} = ${fmt(p.price*p.qty)}`}).join('\n');openWA(`Hi KTECH Mart, I want to order:\n\n${items}\n\n*Total: ${fmt(total)}*\n\nPlease confirm price, availability and delivery details.`)}
+function orderViaWA(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;openWA(`Hi KTECH Mart, I want to order:\n\n*${p.name}*\nCategory: ${p.cat}\nPrice: ${fmt(p.price)}\nDelivery: ${feeText(deliveryFor(p.price))}\n\nPlease confirm price and availability.`)}
+function orderCartViaWA(){if(cart.size===0){toast('Your cart is empty.');return}openWA(`Hi KTECH Mart, I want to order:\n\n${cartText()}\n\nPlease confirm price, availability and delivery details.`)}
 window.openWA=openWA;window.orderViaWA=orderViaWA;window.orderCartViaWA=orderCartViaWA;
 // send the contact message to the shop WhatsApp
 function submitContact(e){e.preventDefault();const fd=new FormData(e.target);openWA(`Hi KTECH Mart,\n\n${fd.get('message')}\n\nName: ${fd.get('name')}\nPhone: ${fd.get('phone')}\nEmail: ${fd.get('email')}`);toast('Press Send in WhatsApp to send your message.')}
@@ -587,7 +600,10 @@ themeToggle.addEventListener('click',()=>{const cur=document.body.getAttribute('
 applyTheme(localStorage.getItem('mth-theme')||'light');
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),2500)}
 window.toast=toast;
-renderCats();renderFilters();render();
+document.querySelectorAll('a[data-cat]').forEach(a=>a.addEventListener('click',()=>document.querySelector(`.chip[data-filter="${a.dataset.cat}"]`).click()));
+search=(new URLSearchParams(location.search).get('q')||'').slice(0,80);document.getElementById('searchInput').value=search;
+renderCats();renderFilters();render();loadCart();renderCart();
+if(search)document.getElementById('products').scrollIntoView();
 </script>
 </body>
 </html>
